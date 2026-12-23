@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💪 健身高蛋白｜YZU EatGuide</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .top-nav a.active-page {
+      background-color: #2c2825;
+      color: #ffffff;
+      border-color: #2c2825;
+      box-shadow: 0 2px 0 #141210;
+    }
+
+    .page-hero {
+      background-color: #ffffff;
+      border: 1px solid #e8e0d5;
+      border-radius: 24px;
+      padding: 36px 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: 0 12px 28px rgba(44, 40, 37, 0.06);
+    }
+
+    .back-link {
+      display: inline-flex;
+      text-decoration: none;
+      color: #8c7e70;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: #d95d39;
+    }
+
+    .page-hero h1 {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .page-hero h1 span {
+      color: #d95d39;
+      background: linear-gradient(transparent 64%, #ffe3d9 64%);
+      padding: 0 4px;
+    }
+
+    .page-hero p {
+      color: #6b6259;
+      font-size: 16px;
+    }
+
+    /* 💪 增肌蛋白質快充計算機 */
+    .calc-card {
+      background-color: #f4fbf7;
+      border: 2px dashed #74b49b;
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .calc-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #2c2825;
+      margin-bottom: 6px;
+    }
+
+    .calc-desc {
+      font-size: 13px;
+      color: #5a6b62;
+      margin-bottom: 14px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #4f6258;
+      margin-bottom: 4px;
+    }
+
+    .calc-field input,
+    .calc-field select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1.5px solid #c6dfd3;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      background-color: #ffffff;
+      color: #2c2825;
+      outline: none;
+    }
+
+    .calc-field input:focus,
+    .calc-field select:focus {
+      border-color: #2d6a4f;
+    }
+
+    .calc-btn {
+      width: 100%;
+      background-color: #2d6a4f;
+      color: #ffffff;
+      border: none;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #1b4332;
+      transition: transform 0.1s;
+    }
+
+    .calc-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #1b4332;
+    }
+
+    .calc-result {
+      margin-top: 14px;
+      background-color: #ffffff;
+      border: 1px solid #cce3d8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #2c2825;
+      display: none;
+    }
+
+    .calc-result.show {
+      display: block;
+    }
+
+    .calc-result strong {
+      color: #2d6a4f;
+      font-size: 19px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 34px 0 22px;
+    }
+
+    .filter-btn {
+      background-color: #ffffff;
+      border: 2px solid #e2d8cb;
+      color: #4a423b;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: #d95d39;
+      color: #d95d39;
+    }
+
+    .filter-btn.active {
+      background-color: #2c2825;
+      border-color: #2c2825;
+      color: #ffffff;
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .shop-card {
+      background-color: #ffffff;
+      border: 1px solid #e8e0d5;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(44, 40, 37, 0.05);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .shop-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px rgba(44, 40, 37, 0.1);
+    }
+
+    .shop-card.hidden-card {
+      display: none;
+    }
+
+    .shop-img {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      background-color: #f3ece2;
+    }
+
+    .shop-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .price-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: #d95d39;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .dist-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background-color: rgba(44, 40, 37, 0.82);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .shop-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .shop-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .mini-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background-color: #fff0eb;
+      color: #c74e2c;
+    }
+
+    .shop-body h3 {
+      font-size: 21px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .shop-meta {
+      font-size: 13px;
+      color: #7d7267;
+      margin-bottom: 12px;
+    }
+
+    .combo-box {
+      margin-top: auto;
+      background-color: #faf7f2;
+      border-left: 4px solid #d95d39;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: #3d3630;
+    }
+
+    .combo-box b {
+      color: #d95d39;
+    }
+
+    /* 店家詳情彈出視窗（與 budget.html 一致的兩小格） */
+    .shop-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(44, 40, 37, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .shop-modal-overlay.hidden {
+      display: none;
+    }
+
+    .shop-modal-box {
+      position: relative;
+      background-color: #ffffff;
+      border-radius: 22px;
+      padding: 32px 26px 26px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .shop-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      border: none;
+      background: none;
+      font-size: 20px;
+      color: #82786e;
+      cursor: pointer;
+    }
+
+    .shop-modal-box h3 {
+      font-size: 24px;
+      font-weight: 900;
+      color: #2c2825;
+      margin-bottom: 6px;
+    }
+
+    .shop-modal-sub {
+      font-size: 14px;
+      color: #6b6259;
+      margin-bottom: 22px;
+    }
+
+    .modal-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .split-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 22px 14px;
+      border-radius: 16px;
+      border: 2px solid #e8e0d5;
+      background-color: #faf7f2;
+      color: #2c2825;
+      transition: all 0.2s ease;
+    }
+
+    .split-tile:hover {
+      transform: translateY(-4px);
+      border-color: #d95d39;
+      background-color: #fff4ef;
+      box-shadow: 0 8px 18px rgba(217, 93, 57, 0.14);
+    }
+
+    .split-icon {
+      font-size: 32px;
+    }
+
+    .split-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .split-desc {
+      font-size: 12px;
+      color: #7d7267;
+    }
+
+    @media (max-width: 860px) {
+      .page-hero {
+        grid-template-columns: 1fr;
+        padding: 26px 20px;
+      }
+
+      .shop-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .modal-split-grid,
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">🍽️</div>
+        <div class="brand-name">YZU <span>EatGuide</span></div>
+      </a>
+
+      <nav class="top-nav">
+        <a href="budget.html">💸 月底救星</a>
+        <a href="night.html">🍜 深夜宵夜</a>
+        <a href="cafe.html">☕ 趕報告咖啡廳</a>
+        <a href="protein.html" class="active-page">💪 健身高蛋白</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div>
+        <a href="index.html" class="back-link">← 回到 YZU EatGuide 首頁</a>
+        <span class="hero-badge">元智周邊・營養補給</span>
+        <h1>💪 健身<span>高蛋白</span></h1>
+        <p>運動後不知道吃什麼？點擊下方餐點卡片即可直接開啟 Google 地圖導航與相關資訊！</p>
+      </div>
+
+      <!-- 互動小工具：增肌蛋白質快充計算機 -->
+      <div class="calc-card">
+        <div class="calc-title">💪 增肌蛋白質快充計算機</div>
+        <p class="calc-desc">輸入體重與訓練強度，直接換算你今天要吃幾份雞胸肉！</p>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="bodyWeight">體重 (kg)</label>
+            <input type="number" id="bodyWeight" value="60" min="30" max="150" />
+          </div>
+          <div class="calc-field">
+            <label for="trainLevel">今日訓練強度</label>
+            <select id="trainLevel">
+              <option value="1.4">😴 休息日 / 輕活動</option>
+              <option value="1.8" selected>🏋️ 一般重訓日</option>
+              <option value="2.0">🔥 練腿地獄日</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" id="proteinBtn" class="calc-btn">🔥 算出今日蛋白質目標！</button>
+        <div id="proteinResult" class="calc-result"></div>
+      </div>
+    </section>
+
+    <div class="filter-bar" aria-label="高蛋白餐點篩選">
+      <button class="filter-btn active" data-filter="all">🍽️ 全部餐點</button>
+      <button class="filter-btn" data-filter="chicken">🍗 雞肉</button>
+      <button class="filter-btn" data-filter="egg">🥚 雞蛋</button>
+      <button class="filter-btn" data-filter="tofu">🌱 豆製品</button>
+      <button class="filter-btn" data-filter="fish">🐟 魚類</button>
+    </div>
+
+    <section class="shop-grid">
+      <article
+        class="shop-card"
+        data-tags="chicken"
+        data-name="雞肉餐盒"
+        data-map="https://www.google.com/maps/search/?api=1&query=元智大學+雞肉+健康餐盒"
+        data-web="https://www.google.com/search?q=元智大學+中壢+雞肉+高蛋白+餐盒"
+      >
+        <div class="shop-img">
+          <span class="price-pill">平價選擇</span>
+          <span class="dist-pill">日常蛋白質補給</span>
+          <img src="assets/images/雞肉餐盒.jpg" alt="雞肉餐點" />
+        </div>
+        <div class="shop-body">
+          <div class="shop-tags">
+            <span class="mini-tag">🍗 雞肉</span>
+            <span class="mini-tag">💪 蛋白質來源</span>
+          </div>
+          <h3>雞肉餐盒</h3>
+          <div class="shop-meta">🍱 便當 ｜ 適合日常用餐</div>
+          <div class="combo-box">
+            <b>推薦特色：</b>雞肉搭配蔬菜與米飯，方便補充多種營養。
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="shop-card"
+        data-tags="egg"
+        data-name="雞蛋料理"
+        data-map="https://www.google.com/maps/search/?api=1&query=元智大學+蛋料理"
+        data-web="https://www.google.com/search?q=元智大學+中壢+雞蛋"
+      >
+        <div class="shop-img">
+          <span class="price-pill">日常餐點</span>
+          <span class="dist-pill">簡單營養搭配</span>
+          <img src="assets/images/雞蛋料理.jpg" alt="雞蛋餐點" />
+        </div>
+        <div class="shop-body">
+          <div class="shop-tags">
+            <span class="mini-tag">🥚 雞蛋</span>
+            <span class="mini-tag">💪 蛋白質來源</span>
+          </div>
+          <h3>雞蛋料理</h3>
+          <div class="shop-meta">🍳 蛋料理 ｜ 日常營養補給</div>
+          <div class="combo-box">
+            <b>推薦特色：</b>雞蛋料理選擇多，也能搭配蔬菜與主食。
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="shop-card"
+        data-tags="tofu"
+        data-name="豆腐料理"
+        data-map="https://www.google.com/maps/search/?api=1&query=元智大學+豆腐+蔬食"
+        data-web="https://www.google.com/search?q=元智大學+中壢+豆腐+豆製品+餐廳"
+      >
+        <div class="shop-img">
+          <span class="price-pill">清爽選擇</span>
+          <span class="dist-pill">植物性蛋白質</span>
+          <img src="assets/images/豆腐料理.jpg" alt="豆腐餐點" />
+        </div>
+        <div class="shop-body">
+          <div class="shop-tags">
+            <span class="mini-tag">🌱 豆製品</span>
+            <span class="mini-tag">💪 植物性蛋白質</span>
+          </div>
+          <h3>豆腐料理</h3>
+          <div class="shop-meta">🥢 豆製品 ｜ 日常營養補給</div>
+          <div class="combo-box">
+            <b>推薦特色：</b>豆腐可以搭配不同料理，增加飲食變化。
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="shop-card"
+        data-tags="fish"
+        data-name="魚肉料理"
+        data-map="https://www.google.com/maps/search/?api=1&query=元智大學+魚+便當+餐廳"
+        data-web="https://www.google.com/search?q=元智大學+中壢+魚肉+健康餐"
+      >
+        <div class="shop-img">
+          <span class="price-pill">營養補給</span>
+          <span class="dist-pill">多元食材</span>
+          <img src="assets/images/魚肉料理.jpg" alt="魚肉餐點" />
+        </div>
+        <div class="shop-body">
+          <div class="shop-tags">
+            <span class="mini-tag">🐟 魚類</span>
+            <span class="mini-tag">💪 蛋白質來源</span>
+          </div>
+          <h3>魚肉料理</h3>
+          <div class="shop-meta">🐟 魚類餐點 ｜ 日常用餐</div>
+          <div class="combo-box">
+            <b>推薦特色：</b>魚肉搭配蔬菜與主食，是另一種營養選擇。
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 YZU EatGuide｜元智大學 期末專題製作
+  </footer>
+
+  <!-- 點擊卡片後出現的「兩小格」視窗 -->
+  <div id="shopModal" class="shop-modal-overlay hidden">
+    <div class="shop-modal-box">
+      <button id="closeShopModal" class="shop-modal-close" type="button">✕</button>
+      <h3 id="shopModalTitle">餐點名稱</h3>
+      <p class="shop-modal-sub">選擇你想前往的連結</p>
+
+      <div class="modal-split-grid">
+        <a id="shopMapLink" href="#" target="_blank" rel="noopener" class="split-tile">
+          <span class="split-icon">📍</span>
+          <span class="split-title">開啟 Google 地圖</span>
+          <span class="split-desc">直接導航・查看距離</span>
+        </a>
+
+        <a id="shopWebLink" href="#" target="_blank" rel="noopener" class="split-tile">
+          <span class="split-icon">🔎</span>
+          <span class="split-title">Google 相關主頁</span>
+          <span class="split-desc">查看評價・菜單資訊</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. 高蛋白餐點篩選功能
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const shopCards = document.querySelectorAll(".shop-card");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        shopCards.forEach((card) => {
+          const tags = card.dataset.tags.split(" ");
+          if (filter === "all" || tags.includes(filter)) {
+            card.classList.remove("hidden-card");
+          } else {
+            card.classList.add("hidden-card");
+          }
+        });
+      });
+    });
+
+    // 2. 增肌蛋白質快充計算機（含能量充飽音效）
+    const pBtn = document.getElementById("proteinBtn");
+    const wInput = document.getElementById("bodyWeight");
+    const tSelect = document.getElementById("trainLevel");
+    const pResult = document.getElementById("proteinResult");
+
+    function playPowerSound() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [440, 554, 659].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.08);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.08);
+        osc.stop(ctx.currentTime + i * 0.08 + 0.25);
+      });
+    }
+
+    pBtn.addEventListener("click", () => {
+      const weight = Number(wInput.value);
+      const factor = Number(tSelect.value);
+
+      if (!weight || weight < 30) {
+        pResult.innerHTML = "⚠️ 請輸入正確的體重數字喔！";
+        pResult.classList.add("show");
+        return;
+      }
+
+      playPowerSound();
+      const target = Math.round(weight * factor);
+      const chicken = (target / 25).toFixed(1);
+      const eggs = Math.round(target / 7);
+
+      pResult.innerHTML = `
+        <div>今日目標：<strong>${target} g 蛋白質</strong></div>
+        <div style="margin-top:4px; color:#4f6258;">
+          ≈ <b>${chicken} 份</b> 雞胸肉（100g/份）<br />
+          ≈ <b>${eggs} 顆</b> 水煮雞蛋（7g/顆）
+        </div>
+      `;
+      pResult.classList.add("show");
+    });
+
+    // 3. 點擊卡片，彈出「地圖 / Google 相關主頁」兩格視窗
+    const shopModal = document.getElementById("shopModal");
+    const closeShopModal = document.getElementById("closeShopModal");
+    const shopModalTitle = document.getElementById("shopModalTitle");
+    const shopMapLink = document.getElementById("shopMapLink");
+    const shopWebLink = document.getElementById("shopWebLink");
+
+    shopCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const name = card.dataset.name || card.querySelector("h3").textContent;
+        const mapUrl =
+          card.dataset.map ||
+          `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}`;
+        const webUrl =
+          card.dataset.web ||
+          `https://www.google.com/search?q=${encodeURIComponent(name + " 中壢 元智")}`;
+
+        shopModalTitle.textContent = name;
+        shopMapLink.href = mapUrl;
+        shopWebLink.href = webUrl;
+        shopModal.classList.remove("hidden");
+      });
+    });
+
+    closeShopModal.addEventListener("click", () => {
+      shopModal.classList.add("hidden");
+    });
+
+    shopModal.addEventListener("click", (event) => {
+      if (event.target === shopModal) {
+        shopModal.classList.add("hidden");
+      }
+    });
+  </script>
+</body>
+</html>

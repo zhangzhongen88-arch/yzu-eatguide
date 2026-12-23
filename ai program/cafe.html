@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>☕ 趕報告咖啡廳｜YZU EatGuide</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* cafe.html 專屬樣式（延續奶油白＋焦糖橘雜誌風） */
+    .top-nav a.active-page {
+      background-color: #2c2825;
+      color: #ffffff;
+      border-color: #2c2825;
+      box-shadow: 0 2px 0 #141210;
+    }
+
+    .page-hero {
+      background-color: #ffffff;
+      border: 1px solid #e8e0d5;
+      border-radius: 24px;
+      padding: 36px 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: 0 12px 28px rgba(44, 40, 37, 0.06);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #8c7e70;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: #d95d39;
+    }
+
+    .page-hero h1 {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .page-hero h1 span {
+      color: #d95d39;
+      background: linear-gradient(transparent 64%, #ffe3d9 64%);
+      padding: 0 4px;
+    }
+
+    .page-hero p {
+      color: #6b6259;
+      font-size: 16px;
+    }
+
+    /* ⚡ 咖啡因續命計量表卡片 */
+    .calc-card {
+      background-color: #fff8f0;
+      border: 2px dashed #d4a373;
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .calc-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #2c2825;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .calc-desc {
+      font-size: 13px;
+      color: #6b6259;
+      margin-bottom: 14px;
+    }
+
+    .slider-box {
+      background: #ffffff;
+      border: 1px solid #eadbc8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    #caffeineVal {
+      color: #d95d39;
+    }
+
+    .caffeine-slider {
+      width: 100%;
+      accent-color: #d95d39;
+      cursor: pointer;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #9c8f82;
+      margin-top: 4px;
+    }
+
+    .calc-btn {
+      width: 100%;
+      background-color: #d95d39;
+      color: #ffffff;
+      border: none;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #a84225;
+      transition: transform 0.1s;
+    }
+
+    .calc-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #a84225;
+    }
+
+    .calc-result {
+      margin-top: 14px;
+      background-color: #ffffff;
+      border: 1px solid #eadbc8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #3d3630;
+      display: none;
+    }
+
+    .calc-result.show {
+      display: block;
+    }
+
+    .cafe-badge {
+      display: inline-block;
+      background-color: #2c2825;
+      color: #fde047;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .cafe-go-btn {
+      display: inline-block;
+      margin-top: 8px;
+      background-color: #d95d39;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    /* 篩選按鈕區 */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 34px 0 22px;
+    }
+
+    .filter-btn {
+      background-color: #ffffff;
+      border: 2px solid #e2d8cb;
+      color: #4a423b;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: #d95d39;
+      color: #d95d39;
+    }
+
+    .filter-btn.active {
+      background-color: #2c2825;
+      border-color: #2c2825;
+      color: #ffffff;
+    }
+
+    /* 店家詳細卡片 */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .shop-card {
+      background-color: #ffffff;
+      border: 1px solid #e8e0d5;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(44, 40, 37, 0.05);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .shop-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px rgba(44, 40, 37, 0.1);
+    }
+
+    .shop-card.hidden-card {
+      display: none;
+    }
+
+    .shop-img {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      background-color: #f3ece2;
+    }
+
+    .shop-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .price-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: #d95d39;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .dist-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background-color: rgba(44, 40, 37, 0.82);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .shop-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .shop-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .mini-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background-color: #fff0eb;
+      color: #c74e2c;
+    }
+
+    .shop-body h3 {
+      font-size: 21px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .shop-meta {
+      font-size: 13px;
+      color: #7d7267;
+      margin-bottom: 12px;
+    }
+
+    .combo-box {
+      margin-top: auto;
+      background-color: #faf7f2;
+      border-left: 4px solid #d95d39;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: #3d3630;
+    }
+
+    .combo-box b {
+      color: #d95d39;
+    }
+
+    /* 咖啡廳讀書攻略表 */
+    .plan-section {
+      margin-top: 52px;
+      background-color: #2c2825;
+      color: #faf7f2;
+      border-radius: 24px;
+      padding: 34px 36px;
+    }
+
+    .plan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding-bottom: 12px;
+    }
+
+    .plan-header h2 {
+      font-size: 26px;
+      font-weight: 900;
+    }
+
+    .plan-header span {
+      color: #f4a261;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .plan-item {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .plan-time {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fde047;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .plan-item h4 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .plan-item p {
+      font-size: 14px;
+      color: #d6cec5;
+    }
+
+    /* 店家詳情彈出視窗（兩小格） */
+    .shop-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(44, 40, 37, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .shop-modal-overlay.hidden {
+      display: none;
+    }
+
+    .shop-modal-box {
+      position: relative;
+      background-color: #ffffff;
+      border-radius: 22px;
+      padding: 32px 26px 26px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .shop-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      border: none;
+      background: none;
+      font-size: 20px;
+      color: #82786e;
+      cursor: pointer;
+    }
+
+    .shop-modal-box h3 {
+      font-size: 24px;
+      font-weight: 900;
+      color: #2c2825;
+      margin-bottom: 6px;
+    }
+
+    .shop-modal-sub {
+      font-size: 14px;
+      color: #6b6259;
+      margin-bottom: 22px;
+    }
+
+    .modal-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .split-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 22px 14px;
+      border-radius: 16px;
+      border: 2px solid #e8e0d5;
+      background-color: #faf7f2;
+      color: #2c2825;
+      transition: all 0.2s ease;
+    }
+
+    .split-tile:hover {
+      transform: translateY(-4px);
+      border-color: #d95d39;
+      background-color: #fff4ef;
+      box-shadow: 0 8px 18px rgba(217, 93, 57, 0.14);
+    }
+
+    .split-icon {
+      font-size: 32px;
+    }
+
+    .split-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .split-desc {
+      font-size: 12px;
+      color: #7d7267;
+    }
+
+    @media (max-width: 860px) {
+      .page-hero {
+        grid-template-columns: 1fr;
+        padding: 26px 20px;
+      }
+
+      .shop-grid,
+      .plan-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .modal-split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 共用頂部導覽列 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">🍽️</div>
+        <div class="brand-name">YZU <span>EatGuide</span></div>
+      </a>
+      <nav class="top-nav">
+        <a href="budget.html">💸 月底救星</a>
+        <a href="night.html">🍜 深夜宵夜</a>
+        <a href="cafe.html" class="active-page">☕ 趕報告咖啡廳</a>
+        <a href="protein.html">💪 健身高蛋白</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero + 咖啡因續命計量表 -->
+    <section class="page-hero">
+      <div>
+        <a href="index.html" class="back-link">← 回到 YZU EatGuide 首頁</a>
+        <span class="hero-badge">元智周邊・讀書工作好去處</span>
+        <h1>☕ 趕報告<span>咖啡廳</span></h1>
+        <p>報告寫不完也要找個好地方！整理適合讀書、做報告與放鬆的咖啡廳，看看插座、Wi-Fi 和環境特色。</p>
+      </div>
+
+      <!-- 互動小工具：咖啡因續命計量表 -->
+      <div class="calc-card">
+        <div class="calc-title">⚡ 咖啡因續命計量表</div>
+        <p class="calc-desc">拉動你的「趕報告崩潰指數」，幫你開立專屬續命處方！</p>
+
+        <div class="slider-box">
+          <div class="slider-label-row">
+            <span>目前當機程度</span>
+            <span id="caffeineVal">50%（眼神渙散）</span>
+          </div>
+          <input type="range" id="caffeineRange" class="caffeine-slider" min="10" max="100" step="10" value="50" />
+          <div class="slider-scale">
+            <span>🙂 悠閒排版</span>
+            <span>😵 還有五頁</span>
+            <span>💀 明天要報</span>
+          </div>
+        </div>
+
+        <button type="button" id="caffeineBtn" class="calc-btn">☕ 注入咖啡因處方！</button>
+        <div id="caffeineResult" class="calc-result"></div>
+      </div>
+    </section>
+
+    <!-- 咖啡廳特色篩選按鈕 -->
+    <div class="filter-bar" aria-label="咖啡廳特色篩選">
+      <button class="filter-btn active" data-filter="all">☕ 全部咖啡廳</button>
+      <button class="filter-btn" data-filter="quiet">📚 安靜讀書</button>
+      <button class="filter-btn" data-filter="wifi">📶 有 Wi-Fi</button>
+      <button class="filter-btn" data-filter="socket">🔌 有插座</button>
+    </div>
+
+    <!-- 店家清單卡片 -->
+    <section class="shop-grid">
+      <article
+        class="shop-card"
+        data-tags="quiet wifi"
+        data-name="星巴克 中壢元智門市"
+        data-map="https://www.google.com/maps/search/?api=1&query=星巴克+中壢元智門市"
+        data-web="https://www.google.com/search?q=星巴克+中壢元智門市"
+      >
+        <div class="shop-img">
+          <span class="price-pill">低消依店內規定</span>
+          <span class="dist-pill">讀書工作好去處</span>
+          <img src="assets/images/咖啡廳.jpg" alt="星巴克中壢元智門市" />
+        </div>
+        <div class="shop-body">
+          <div class="shop-tags">
+            <span class="mini-tag">📶 提供 Wi-Fi</span>
+            <span class="mini-tag">🔌 方便筆電充電</span>
+          </div>
+          <h3>星巴克 中壢元智門市</h3>
+          <div class="shop-meta">☕ 咖啡飲品 ｜ 適合讀書、做報告</div>
+          <div class="combo-box">
+            <b>推薦特色：</b>適合帶筆電讀書、整理報告，點餐品項與價格依店內公告為準。
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="shop-card"
+        data-tags="quiet"
+        data-name="拾事咖啡"
+        data-map="https://www.google.com/maps/search/?api=1&query=拾事咖啡+中壢"
+        data-web="https://www.google.com/search?q=拾事咖啡+中壢"
+      >
+        <div class="shop-img">
+          <span class="price-pill">低消依店內規定</span>
+          <span class="dist-pill">咖啡香與舒適空間</span>
+          <img src="assets/images/咖啡廳.jpg" alt="拾事咖啡店內環境" />
+        </div>
+        <div class="shop-body">
+          <div class="shop-tags">
+            <span class="mini-tag">📶 Wi-Fi</span>
+            <span class="mini-tag">📚 適合讀書</span>
+          </div>
+          <h3>拾事咖啡</h3>
+          <div class="shop-meta">☕ 咖啡飲品 ｜ 適合讀書、工作</div>
+          <div class="combo-box">
+            <b>推薦特色：</b>適合安排讀書時間、整理課堂筆記與製作報告。
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="shop-card"
+        data-tags="quiet"
+        data-name="珀舍 Perse"
+        data-map="https://www.google.com/maps/search/?api=1&query=珀舍+Perse+中壢"
+        data-web="https://www.google.com/search?q=珀舍+Perse+中壢"
+      >
+        <div class="shop-img">
+          <span class="price-pill">$50 – $75</span>
+          <span class="dist-pill">咖啡與甜點</span>
+          <img src="assets/images/咖啡廳.jpg" alt="珀舍 Perse 咖啡廳" />
+        </div>
+        <div class="shop-body">
+          <div class="shop-tags">
+            <span class="mini-tag">☕ 咖啡飲品</span>
+            <span class="mini-tag">🍰 甜點選擇</span>
+          </div>
+          <h3>珀舍 Perse</h3>
+          <div class="shop-meta">☕ 咖啡飲品 ｜ 甜點與休閒空間</div>
+          <div class="combo-box">
+            <b>推薦特色：</b>適合享用咖啡、甜點，安排課後休息時光。
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="shop-card"
+        data-tags="wifi socket"
+        data-name="路易莎咖啡 元智大學門市"
+        data-map="https://www.google.com/maps/search/?api=1&query=路易莎咖啡+元智大學門市"
+        data-web="https://www.google.com/search?q=路易莎咖啡+元智大學門市"
+      >
+        <div class="shop-img">
+          <span class="mini-tag">📶 Wi-Fi</span>
+          <span class="mini-tag">☕ 咖啡飲品</span>
+          <img src="assets/images/咖啡廳.jpg" alt="路易莎咖啡元智大學門市" />
+        </div>
+        <div class="shop-body">
+          <div class="shop-tags">
+            <span class="mini-tag">🔌 方便充電</span>
+          </div>
+          <h3>路易莎咖啡 元智大學門市</h3>
+          <div class="shop-meta">☕ 咖啡飲品 ｜ 適合課後休息</div>
+          <div class="combo-box">
+            <b>推薦特色：</b>提供咖啡與輕食，適合課後休息或短時間整理筆記。
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="plan-section">
+      <div class="plan-header">
+        <h2>📋 咖啡廳讀書攻略</h2>
+        <span>從早八到深夜趕報告</span>
+      </div>
+      <div class="plan-grid">
+        <div class="plan-item">
+          <div class="plan-time">MORNING ｜ 早上</div>
+          <h4>早晨：找個安靜角落</h4>
+          <p>適合整理筆記、閱讀資料，為一天的課程做好準備。</p>
+        </div>
+        <div class="plan-item">
+          <div class="plan-time">AFTERNOON ｜ 下午</div>
+          <h4>下午：筆電工作時間</h4>
+          <p>挑選有 Wi-Fi 和插座的空間，方便做簡報、查資料。</p>
+        </div>
+        <div class="plan-item">
+          <div class="plan-time">EVENING ｜ 晚上</div>
+          <h4>晚上：報告最後衝刺</h4>
+          <p>出發前確認營業時間，也記得留意店家的用餐規定。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 YZU EatGuide｜元智大學 期末專題製作
+  </footer>
+
+  <!-- 點擊店家卡片後出現的「兩小格」視窗 -->
+  <div id="shopModal" class="shop-modal-overlay hidden">
+    <div class="shop-modal-box">
+      <button id="closeShopModal" class="shop-modal-close" type="button">✕</button>
+      <h3 id="shopModalTitle">店家名稱</h3>
+      <p class="shop-modal-sub">選擇你想前往的連結</p>
+
+      <div class="modal-split-grid">
+        <a id="shopMapLink" href="#" target="_blank" rel="noopener" class="split-tile">
+          <span class="split-icon">📍</span>
+          <span class="split-title">開啟 Google 地圖</span>
+          <span class="split-desc">直接導航・查看距離</span>
+        </a>
+
+        <a id="shopWebLink" href="#" target="_blank" rel="noopener" class="split-tile">
+          <span class="split-icon">🔎</span>
+          <span class="split-title">Google 相關主頁</span>
+          <span class="split-desc">查看評價・菜單資訊</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. 咖啡廳特色篩選功能
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const shopCards = document.querySelectorAll(".shop-card");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        shopCards.forEach((card) => {
+          const tags = card.dataset.tags.split(" ");
+          if (filter === "all" || tags.includes(filter)) {
+            card.classList.remove("hidden-card");
+          } else {
+            card.classList.add("hidden-card");
+          }
+        });
+      });
+    });
+
+    // 2. 咖啡因續命計量表（含音效）
+    const cRange = document.getElementById("caffeineRange");
+    const cVal = document.getElementById("caffeineVal");
+    const cBtn = document.getElementById("caffeineBtn");
+    const cResult = document.getElementById("caffeineResult");
+
+    cRange.addEventListener("input", () => {
+      const v = Number(cRange.value);
+      let label = "（眼神渙散）";
+      if (v <= 30) label = "（還很有救）";
+      else if (v <= 70) label = "（眼神渙散）";
+      else label = "（靈魂出竅）";
+      cVal.textContent = `${v}% ${label}`;
+    });
+
+    function playCafeSound() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(587, ctx.currentTime);
+      osc.frequency.setValueAtTime(880, ctx.currentTime + 0.1);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.35);
+    }
+
+    const cafePool = [
+      {
+        max: 30,
+        title: "😇 優雅讀書人",
+        rx: "點杯拿鐵配肉桂捲，慢慢把筆記整理好。",
+        shop: "珀舍 Perse",
+        map: "https://www.google.com/maps/search/?api=1&query=珀舍+Perse+中壢"
+      },
+      {
+        max: 60,
+        title: "📚 穩健輸出戰士",
+        rx: "需要穩定 Wi-Fi 與安靜空間，冰美式加一份輕食剛剛好。",
+        shop: "拾事咖啡",
+        map: "https://www.google.com/maps/search/?api=1&query=拾事咖啡+中壢"
+      },
+      {
+        max: 80,
+        title: "💻 插座搶位高手",
+        rx: "筆電快沒電了！直接找插座多、方便長時間工作的門市。",
+        shop: "路易莎咖啡 元智大學門市",
+        map: "https://www.google.com/maps/search/?api=1&query=路易莎咖啡+元智大學門市"
+      },
+      {
+        max: 100,
+        title: "💀 明天要報的死線魔王",
+        rx: "雙倍濃縮冰美式＋巴斯克蛋糕壓壓驚，今晚不睡了！",
+        shop: "星巴克 中壢元智門市",
+        map: "https://www.google.com/maps/search/?api=1&query=星巴克+中壢元智門市"
+      }
+    ];
+
+    cBtn.addEventListener("click", () => {
+      playCafeSound();
+      const v = Number(cRange.value);
+      const p = cafePool.find((item) => v <= item.max) || cafePool[3];
+      cResult.innerHTML = `
+        <span class="cafe-badge">${p.title}</span>
+        <div><b>處方建議：</b>${p.rx}</div>
+        <div style="margin-top:6px;"><b>推薦去處：</b>${p.shop}</div>
+        <a href="${p.map}" target="_blank" rel="noopener" class="cafe-go-btn">📍 導航去續命 ↗</a>
+      `;
+      cResult.classList.add("show");
+    });
+
+    // 3. 點擊店家卡片，彈出「地圖 / Google 相關主頁」兩格視窗
+    const shopModal = document.getElementById("shopModal");
+    const closeShopModal = document.getElementById("closeShopModal");
+    const shopModalTitle = document.getElementById("shopModalTitle");
+    const shopMapLink = document.getElementById("shopMapLink");
+    const shopWebLink = document.getElementById("shopWebLink");
+
+    shopCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const name = card.dataset.name || card.querySelector("h3").textContent;
+        const mapUrl =
+          card.dataset.map ||
+          `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}`;
+        const webUrl =
+          card.dataset.web ||
+          `https://www.google.com/search?q=${encodeURIComponent(name + " 中壢 元智")}`;
+
+        shopModalTitle.textContent = name;
+        shopMapLink.href = mapUrl;
+        shopWebLink.href = webUrl;
+        shopModal.classList.remove("hidden");
+      });
+    });
+
+    closeShopModal.addEventListener("click", () => {
+      shopModal.classList.add("hidden");
+    });
+
+    shopModal.addEventListener("click", (event) => {
+      if (event.target === shopModal) {
+        shopModal.classList.add("hidden");
+      }
+    });
+  </script>
+</body>
+</html>

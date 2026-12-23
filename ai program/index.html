@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YZU EatGuide｜元智・中壢美食夾娃娃機</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">🍽️</div>
+        <div class="brand-name">YZU <span>EatGuide</span></div>
+      </a>
+      <nav class="top-nav">
+        <a href="budget.html">💸 月底救星</a>
+        <a href="night.html">🍜 深夜宵夜</a>
+        <a href="cafe.html">☕ 趕報告咖啡廳</a>
+        <a href="protein.html">💪 健身高蛋白</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero + 互動夾娃娃機區 -->
+    <section class="arcade-hero">
+      <div class="hero-text">
+        <span class="hero-badge">元智・YZU</span>
+        <h1>今天不想動腦，<br />用<span>夾娃娃機</span>決定吃什麼！</h1>
+        <p>先選擇你想投入的「情境代幣」，再按下開始夾取，讓爪子幫你終結選擇障礙。</p>
+
+        <!-- 情境代幣選擇按鈕 -->
+        <div class="coin-group">
+          <button class="coin-btn active" data-category="all">🎲 全部隨機</button>
+          <button class="coin-btn" data-category="budget">💸 月底救星</button>
+          <button class="coin-btn" data-category="night">🌙 深夜宵夜</button>
+          <button class="coin-btn" data-category="cafe">☕ 趕報告咖啡廳</button>
+          <button class="coin-btn" data-category="protein">💪 健身高蛋白</button>
+        </div>
+
+        <button id="grabBtn" class="btn-grab" type="button">🕹️ 下爪開夾！</button>
+      </div>
+
+      <!-- 夾娃娃機本體 -->
+      <div class="claw-machine">
+        <div class="machine-top">
+          <span class="machine-light"></span>
+          <span class="machine-title">FOOD CLAW</span>
+          <span class="machine-light"></span>
+        </div>
+
+        <div class="machine-glass">
+          <!-- 左右移動的爪子 -->
+          <div id="clawAssembly" class="claw-assembly">
+            <div class="claw-cable"></div>
+            <div class="claw-head">
+              <div class="claw-arm left"></div>
+              <div class="claw-arm right"></div>
+              <div id="caughtCapsule" class="caught-capsule"></div>
+            </div>
+          </div>
+
+          <!-- 機台底部的一堆美食扭蛋 -->
+          <div class="capsule-pit">
+            <span class="capsule c1">🍜</span>
+            <span class="capsule c2">🍱</span>
+            <span class="capsule c3">☕</span>
+            <span class="capsule c4">🍗</span>
+            <span class="capsule c5">🍔</span>
+            <span class="capsule c6">🧋</span>
+            <span class="capsule c7">🥟</span>
+            <span class="capsule c8">🥗</span>
+          </div>
+        </div>
+
+        <div class="machine-bottom">
+          <div class="joystick-deco">
+            <div class="stick"></div>
+            <div class="ball"></div>
+          </div>
+          <div class="chute">取物口</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四大主題區塊（含可點擊跑馬燈標題） -->
+    <section id="scenarios" class="section">
+      <div class="section-header">
+        <h2>今天想<span class="highlight">怎麼吃？</span></h2>
+
+        <!-- 膠囊型跑馬燈 -->
+        <div class="ticker-wrap" aria-label="熱門推薦跑馬燈">
+          <div class="ticker-track">
+            <!-- 第一組內容 -->
+            <a href="budget.html" class="ticker-item">🔥 元智後門滷肉飯</a>
+            <span class="ticker-dot">•</span>
+            <a href="night.html" class="ticker-item">🍜 中壢深夜拉麵</a>
+            <span class="ticker-dot">•</span>
+            <a href="cafe.html" class="ticker-item">☕ 不限時插座咖啡廳</a>
+            <span class="ticker-dot">•</span>
+            <a href="protein.html" class="ticker-item">🥗 舒肥雞胸高蛋白餐盒</a>
+            <span class="ticker-dot">•</span>
+            <a href="budget.html" class="ticker-item">🥟 銅板價手工水餃</a>
+            <span class="ticker-dot">•</span>
+            <!-- 第二組內容（用來無縫循環） -->
+            <a href="budget.html" class="ticker-item">🔥 元智後門滷肉飯</a>
+            <span class="ticker-dot">•</span>
+            <a href="night.html" class="ticker-item">🍜 中壢深夜拉麵</a>
+            <span class="ticker-dot">•</span>
+            <a href="cafe.html" class="ticker-item">☕ 不限時插座咖啡廳</a>
+            <span class="ticker-dot">•</span>
+            <a href="protein.html" class="ticker-item">🥗 舒肥雞胸高蛋白餐盒</a>
+            <span class="ticker-dot">•</span>
+            <a href="budget.html" class="ticker-item">🥟 銅板價手工水餃</a>
+            <span class="ticker-dot">•</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <a href="budget.html" class="card">
+          <div class="card-img">
+            <span class="card-badge">100 元內</span>
+            <img src="assets/images/月底吃土.jpg" alt="月底吃土救星" />
+          </div>
+          <div class="card-body">
+            <h3>💸 月底吃土救星</h3>
+            <p>收錄元智周邊免費加飯加麵、百元內就能吃飽的高 CP 值食堂。</p>
+          </div>
+        </a>
+
+        <a href="night.html" class="card">
+          <div class="card-img">
+            <span class="card-badge">凌晨營業</span>
+            <img src="assets/images/豬排.jpg" alt="半夜深夜食堂" />
+          </div>
+          <div class="card-body">
+            <h3>🌙 半夜深夜食堂</h3>
+            <p>趕專題、打完球必衝的熱湯拉麵、豆漿與鹽酥雞宵夜名單。</p>
+          </div>
+        </a>
+
+        <a href="cafe.html" class="card">
+          <div class="card-img">
+            <span class="card-badge">有插座 / Wi-Fi</span>
+            <img src="assets/images/咖啡廳.jpg" alt="趕報告咖啡廳" />
+          </div>
+          <div class="card-body">
+            <h3>☕ 趕報告續命咖啡廳</h3>
+            <p>整理安靜程度、不限時空間與甜點推薦，期中期末考救星。</p>
+          </div>
+        </a>
+
+        <a href="protein.html" class="card">
+          <div class="card-img">
+            <span class="card-badge">增肌減脂</span>
+            <img src="assets/images/健身餐.webp" alt="健身高蛋白外食" />
+          </div>
+          <div class="card-body">
+            <h3>💪 健身／高蛋白外食</h3>
+            <p>精選舒肥健康餐盒與超商高蛋白搭配，外食也能吃得剛剛好。</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 YZU EatGuide｜元智大學 期末專題製作
+  </footer>
+
+  <!-- 夾中結果彈出視窗 -->
+  <div id="resultModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button id="closeModalBtn" class="modal-close" type="button">✕</button>
+      <div id="modalEmoji" class="modal-emoji">🍜</div>
+      <span id="modalTag" class="modal-tag">恭喜夾中！</span>
+      <h3 id="modalTitle">推薦店家</h3>
+      <p id="modalDesc" class="modal-desc"></p>
+      <div class="modal-actions">
+        <a id="modalLink" href="budget.html" class="btn-primary">前往這個主題 ↗</a>
+        <button id="retryBtn" class="btn-outline-dark" type="button">再夾一次</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
